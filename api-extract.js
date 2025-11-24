@@ -359,6 +359,12 @@ CRITICAL INSTRUCTIONS:
 - Series information, image numbers, dates
 - Any other visible text or data
 
+LANGUAGE HANDLING:
+- If you see Chinese, Japanese, Korean, Arabic, or any non-English text, extract it in ORIGINAL language
+- Also provide accurate English translation for ALL non-English text
+- Preserve original text exactly as it appears
+- Include both original and translated text in the translations section
+
 Extract EVERYTHING you see in the image, not just what's in the OCR text. Return the data in the exact JSON schema format required.`
                 : `Extract structured medical report data from this image. 
 
@@ -370,6 +376,12 @@ CRITICAL: Extract ALL data from ALL areas:
 - All imaging/equipment parameters
 - Series numbers, image numbers, dates, times
 - Everything visible in the image
+
+LANGUAGE HANDLING:
+- Detect all languages present (Chinese, English, etc.)
+- Extract text in its ORIGINAL language (preserve Chinese characters, etc.)
+- Translate ALL non-English text to English
+- Include both original and translated versions in translations section
 
 Be extremely thorough - do not miss any data. Return the data in the exact JSON schema format required.`
             },

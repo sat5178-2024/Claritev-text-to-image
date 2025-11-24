@@ -708,6 +708,49 @@
                 `;
                 content.appendChild(recommendationsCard);
             }
+
+            // Translations Table (Original Language to English)
+            if (data.translations && data.translations.translatedTexts && data.translations.translatedTexts.length > 0) {
+                const translationCard = document.createElement('div');
+                translationCard.className = 'card';
+                translationCard.style.gridColumn = '1 / -1';
+                
+                const primaryLang = data.translations.primaryLanguage || 'Unknown';
+                const detectedLangs = data.translations.detectedLanguages?.join(', ') || primaryLang;
+                
+                translationCard.innerHTML = `
+                    <div class="card-title">🌐 Translation Table (Original Language: ${detectedLangs} → English)</div>
+                    <div style="margin-top: 15px;">
+                        <p style="color: #666; margin-bottom: 15px;">
+                            <strong>Detected Languages:</strong> ${detectedLangs}<br>
+                            <strong>Primary Language:</strong> ${primaryLang}
+                        </p>
+                        <table class="test-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50%;">Original Text (${primaryLang})</th>
+                                    <th style="width: 50%;">English Translation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.translations.translatedTexts.map(item => `
+                                    <tr>
+                                        <td style="font-size: 1.1em; padding: 15px;">
+                                            <strong>${item.originalText || 'N/A'}</strong>
+                                            ${item.location ? `<br><small style="color: #999;">Location: ${item.location}</small>` : ''}
+                                        </td>
+                                        <td style="padding: 15px;">
+                                            ${item.translatedText || 'N/A'}
+                                            ${item.confidence ? `<br><small style="color: #999;">Confidence: ${(item.confidence * 100).toFixed(0)}%</small>` : ''}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                content.appendChild(translationCard);
+            }
         }
     </script>
 </body>
