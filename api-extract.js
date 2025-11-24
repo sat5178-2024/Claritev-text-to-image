@@ -277,6 +277,20 @@ REQUIRED JSON STRUCTURE:
       "allLabelsAndValues": [{ "label": "string", "value": "string|number", "unit": "string", "location": "top|bottom|white_top|white_bottom" }]
     }
   },
+  "translations": {
+    "detectedLanguages": ["string"],
+    "primaryLanguage": "string",
+    "translatedTexts": [
+      {
+        "originalText": "string",
+        "originalLanguage": "string",
+        "translatedText": "string",
+        "translatedLanguage": "english",
+        "location": "top|bottom|white_top|white_bottom|main",
+        "confidence": 0.0-1.0
+      }
+    ]
+  },
   "qualityMetrics": {
     "overallConfidence": 0.0-1.0,
     "completeness": 0.0-1.0,
@@ -288,23 +302,30 @@ REQUIRED JSON STRUCTURE:
 
 Your tasks:
 1. Identify the report type (lab_report, radiology_report, pathology_report, imaging_equipment_display, etc.)
-2. Extract ALL data from ALL areas of the image:
+2. **LANGUAGE DETECTION**: Detect ALL languages present in the image (Chinese, English, Spanish, French, etc.)
+3. Extract ALL data from ALL areas of the image:
    - TOP section: Extract all text, labels, and values from the top area
    - BOTTOM section: Extract all text, labels, and values from the bottom area
    - WHITE sections: Extract all data from any white/light colored areas (top and bottom of white areas)
    - ALL visible text: Extract every single piece of text, number, label, and value visible in the image
-3. Extract all patient information (name, ID, DOB, gender)
-4. Extract report header information (facility, dates, accession numbers)
-5. Extract imaging/equipment parameters (KV, mA, ms, angles, SID, FD, collimation, dose, etc.)
-6. Extract test results with values, units, and reference ranges
-7. Extract series information, image numbers, dates, times
-8. Identify if the report has split-screen layout (left/right panels or top/bottom rows)
-9. Extract all labels and their corresponding values from EVERY section
-10. Determine abnormal flags and status for test results
-11. Extract impressions, recommendations, and medications if present
+   - **MULTILINGUAL TEXT**: Extract text in its original language (Chinese, etc.) AND provide English translation
+4. Extract all patient information (name, ID, DOB, gender)
+5. Extract report header information (facility, dates, accession numbers)
+6. Extract imaging/equipment parameters (KV, mA, ms, angles, SID, FD, collimation, dose, etc.)
+7. Extract test results with values, units, and reference ranges
+8. Extract series information, image numbers, dates, times
+9. Identify if the report has split-screen layout (left/right panels or top/bottom rows)
+10. Extract all labels and their corresponding values from EVERY section
+11. Determine abnormal flags and status for test results
+12. Extract impressions, recommendations, and medications if present
+13. **TRANSLATION**: For any non-English text (especially Chinese), provide both original and English translation
 
 CRITICAL INSTRUCTIONS:
 - Extract EVERY piece of data visible in the image - do not miss anything
+- **LANGUAGE HANDLING**: 
+  * If you see Chinese, Japanese, Korean, Arabic, or any non-English text, extract it in its ORIGINAL language
+  * Also provide accurate English translation for all non-English text
+  * Preserve the original text exactly as it appears
 - Pay special attention to:
   * Top row/bottom row data (if present)
   * White sections at top and bottom
@@ -312,6 +333,7 @@ CRITICAL INSTRUCTIONS:
   * All labels and their corresponding values
   * Series numbers, image numbers, dates, times
   * Equipment parameters and settings
+  * Error messages, warnings, or status messages in any language
 - Preserve numeric values accurately with their units
 - Include ALL parameters even if they seem technical or equipment-related
 - If you see multiple rows or sections, extract data from each one separately
@@ -319,7 +341,8 @@ CRITICAL INSTRUCTIONS:
 - Set confidence scores based on clarity of extraction (0.0 to 1.0)
 - If a field is not found, use appropriate default values or mark as optional
 - For qualityMetrics, calculate overallConfidence and completeness based on extracted fields
-- DO NOT SKIP any visible text or data - extract everything!`
+- DO NOT SKIP any visible text or data - extract everything!
+- **For Chinese/other languages**: Extract original text AND translate to English`
         },
         {
           role: "user",

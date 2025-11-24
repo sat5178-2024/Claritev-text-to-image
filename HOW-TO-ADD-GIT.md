@@ -11,7 +11,7 @@ git add .
 git status
 
 # 5. Make initial commit
-git commit -m "Initial commit: Java project analyzer with vector store integration"
+git commit -m "Initial commit: Java project image to text"
 
 # 6. Push to GitHub
 git push -u origin main
